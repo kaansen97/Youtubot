@@ -38,8 +38,8 @@ dependencies = [
     "duckduckgo-search==5.3.1",
     
     # Robust YouTube Data Fetching
-    "yt-dlp==2024.5.27",
-    "youtube-transcript-api",
+    "yt-dlp>=2026.12.6",  # keep current: old versions break when YouTube changes
+    "youtube-transcript-api>=1.0",
 
     # Configuration & Utilities
     "pyyaml==6.0.1",

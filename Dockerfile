@@ -21,6 +21,9 @@
     RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg curl \
         && rm -rf /var/lib/apt/lists/*
     
+    # Deno: JavaScript runtime that recent yt-dlp versions need for YouTube
+    COPY --from=denoland/deno:bin /deno /usr/local/bin/deno
+    
     # Copy the installed dependencies from the builder stage
     COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
     COPY --from=builder /usr/local/bin /usr/local/bin
