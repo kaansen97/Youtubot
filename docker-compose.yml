@@ -11,15 +11,8 @@ services:
       - "11434:11434"
     volumes:
       - ollama_data:/root/.ollama
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      test: ["CMD", "ollama", "list"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -34,6 +27,9 @@ services:
       - ./src:/app/src
       - ./config:/app/config
       - ./app.py:/app/app.py
+      - ./services:/app/services
+      # Saved sessions, vector DB cache, audio and transcripts
+      - ./data:/app/data
     environment:
       # This tells our app where to find the Ollama service inside the Docker network
       - OLLAMA_HOST=http://ollama:11434
