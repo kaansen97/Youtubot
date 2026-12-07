@@ -7,6 +7,9 @@ embedding_model: "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
 # Vector Database and Retrieval settings
 retrieval_k: 4
 
+# Privacy: when true, questions the videos can't answer are sent to DuckDuckGo.
+web_search_fallback: false
+
 # File paths
 data_dir: "data"
 vector_db_path: "data/vector_db_cache"

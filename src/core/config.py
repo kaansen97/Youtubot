@@ -45,6 +45,7 @@ class ConfigManager:
                 'vector_db_path': 'vector_db_path',
                 'collection_name': 'collection_name',
                 'retrieval_k': 'retrieval_k',
+                'web_search_fallback': 'web_search_fallback',
                 'data_dir': 'data_dir',
                 'audio_dir': 'audio_dir',
                 'transcripts_dir': 'transcripts_dir',

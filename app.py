@@ -198,7 +198,7 @@ def render_chat_page():
         st.divider()
         st.subheader("🔊 Text-to-Speech")
         if tts_service.is_available():
-            st.checkbox("Enable Online TTS", value=True, key="use_tts_enabled")
+            st.checkbox("Enable Online TTS", value=False, key="use_tts_enabled")
         else:
             st.warning("⚠️ TTS service is not available.")
 

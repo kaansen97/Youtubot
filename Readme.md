@@ -1,18 +1,18 @@
 # Youtubot: A Private, Local, & Multilingual YouTube AI Assistant
 
 <p align="center">
-  <img src="picture\Homepage.PNG" width="800" alt="Youtubot Interface">
+  <img src="picture/Homepage.PNG" width="800" alt="Youtubot Interface">
 </p>
 
-An advanced, private, and multilingual AI assistant that provides intelligent responses using the content of YouTube videos and playlists. This version runs its core AI logic (language understanding and generation) entirely on your local machine, ensuring complete privacy with no reliance on paid APIs.
+An advanced, private, and multilingual AI assistant that provides intelligent responses using the content of YouTube videos and playlists. This version runs its core AI logic (language understanding and generation) entirely on your local machine, with no reliance on paid APIs. Nothing leaves your machine unless you switch on one of the two optional online features (web search fallback, text-to-speech).
 
 Built with a modern, on-demand RAG (Retrieval-Augmented Generation) architecture, it leverages powerful open-source models and can build, save, and load entire knowledge bases from YouTube content.
 
 ## Key Features
 
-### 🚀 Mostly Local & 100% Private Core AI
+### 🚀 Local & Private by Default
 - **Zero API Keys for AI**: The core RAG pipeline runs without requiring any paid services from OpenAI or Google for embeddings and language generation.
-- **Complete Privacy**: Your data, video transcripts, and queries never leave your local machine. The AI logic is fully contained.
+- **Private by Default**: Transcripts, embeddings, and LLM inference all run locally. Your questions stay on your machine unless you enable an optional online feature below.
 - **Offline Capable AI**: Once models are downloaded, the core application can run without an internet connection.
 
 ### 🧠 Advanced RAG System
@@ -30,9 +30,10 @@ Built with a modern, on-demand RAG (Retrieval-Augmented Generation) architecture
 - **Consistent Language Context**: The AI will always respond in the language of the source video, creating an intuitive and consistent experience.
 - **Response Language Override**: Force the AI to answer in a specific language (e.g., English, Spanish, Turkish) on-the-fly from a dropdown in the chat interface.
 
-### 🔊 Online Text-to-Speech
-- **Reliable Voice Synthesis**: Integrates Google's public TTS service (`gTTS`) to generate clear audio for responses.
-- **Note**: This is the only feature that requires an active internet connection.
+### 🌐 Optional Online Features (off by default)
+- **Text-to-Speech**: Uses Google's public TTS service (`gTTS`). Enabling it in the sidebar sends answer text to Google.
+- **Web Search Fallback**: Set `web_search_fallback: true` in `config/settings.yaml` to send questions the videos can't answer to DuckDuckGo.
+- Fetching video data from YouTube naturally requires an internet connection.
 
 ## Architecture
 
@@ -87,7 +88,20 @@ graph LR
 
 ## 🚀 Getting Started
 
-This guide focuses on running the application locally.
+### ⚡ Quick Start with Docker
+The fastest way to try Youtubot. Only [Docker](https://docs.docker.com/get-docker/) is required.
+```bash
+git clone https://github.com/kaansen97/youtubot.git
+cd youtubot
+docker compose up -d --build
+docker compose exec ollama ollama pull llama3   # one-time model download
+```
+Open `http://localhost:8501`. Saved sessions are stored in `./data`.
+
+Have an NVIDIA GPU? Start with `docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build` instead.
+
+### 🛠️ Manual Setup
+This guide focuses on running the application locally without Docker.
 
 ### 1. System Prerequisites (Crucial First Step!)
 This is a one-time setup for your computer to ensure all tools and libraries can be installed correctly.
@@ -125,6 +139,12 @@ Many Python AI libraries need to be compiled from source, and Whisper requires F
     *   Ensure the Ollama application is running in the background.
     *   Open a **new, separate terminal** and run: `ollama run llama3`
     *   Wait for the download to complete. Once you see a `>>>` prompt, the server is ready. You can close this terminal.
+
+#### 1.4 - Deno (JavaScript runtime for yt-dlp)
+Recent versions of `yt-dlp` need a JavaScript runtime to download from YouTube.
+-   **On Windows:** `winget install DenoLand.Deno`
+-   **On macOS:** `brew install deno`
+-   **On Linux:** `curl -fsSL https://deno.land/install.sh | sh`
 
 ### 2. Project Setup
 ```bash

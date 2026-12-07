@@ -125,7 +125,7 @@ class RAGService:
             transcript_text = None
             if not use_whisper:
                 try:
-                    transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
+                    transcript_list = YouTubeTranscriptApi().list(video_id)
                     transcript = transcript_list.find_transcript([lang_code, 'en'])
                     transcript_text = " ".join([chunk.text for chunk in transcript.fetch()])
                     print(f"Successfully fetched transcript for '{metadata['title']}' via API.")
@@ -243,7 +243,7 @@ class RAGService:
         
         confidence = relevant_docs[0][1] if relevant_docs else 0.0
         
-        if confidence >= self.confidence_threshold:
+        if confidence >= self.confidence_threshold or not self.config.web_search_fallback:
             search_results = [
                 SearchResult(
                     video_title=doc.metadata.get("title", ""),
@@ -271,7 +271,7 @@ class RAGService:
 
     def _web_search_fallback(self, query: str, base_language: str, override_language: Optional[str] = None) -> RAGResponse:
         final_language = override_language if override_language else base_language
-        web_result = self.web_search_service.search(query)
+        web_result = self.web_search_service.search(query) if self.config.web_search_fallback else None
         
         if web_result and web_result.snippet:
             web_answer = self._generate_answer(query, web_result.snippet, base_language, 'web_qa_prompt', override_language)

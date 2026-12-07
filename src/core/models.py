@@ -42,7 +42,9 @@ class AppConfig:
     
     # --- RAG Settings (from settings.yaml) ---
     retrieval_k: int = 4
-    
+    # Off by default: when on, low-confidence queries are sent to DuckDuckGo.
+    web_search_fallback: bool = False
+
     # --- TTS Service Settings (from settings.yaml) ---
     language_voice_map: Dict[str, str] = field(default_factory=dict)
     
